@@ -102,6 +102,10 @@ a{color:inherit}
 .ad-slot-box.tall{min-height:170px}
 .ad-mid{margin:30px auto}
 .ad-article-note{border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);padding:16px 0}
+/* CLS 예약 높이 (2026-12-26): 상단 광고가 채워질 자리를 미리 잡아 계산기 폼이 밀리지 않게 하고,
+   unfilled 로 끝난 광고 자리는 빈 공간이 남지 않도록 접는다. */
+.ad-wrap.ad-top{min-height:280px}
+.ad-wrap:has(ins.adsbygoogle[data-ad-status="unfilled"]){display:none}
 
 /* ── sections ─────────────────────────────────────────── */
 .tool,.section{padding:44px 0;scroll-margin-top:118px}
@@ -148,6 +152,21 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .chip{font:inherit;font-size:12.5px;font-weight:700;color:var(--ink-2);background:#fff;border:1px solid #dbdcd2;border-radius:99px;padding:6px 12px;cursor:pointer;transition:all .14s}
 .chip:hover{border-color:#b7bfc1;color:var(--ink)}
 .chip.is-on{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* details 접기 — 추가 입력 항목 (2026-12-26) */
+.more-fields{margin:10px 0 14px;border:1px solid var(--line-2);border-radius:12px;background:#fff;overflow:hidden}
+.more-fields > summary{cursor:pointer;list-style:none;padding:11px 14px;font-size:12.5px;font-weight:800;color:var(--ink-2);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.more-fields > summary::-webkit-details-marker{display:none}
+.more-fields > summary::after{content:"+";font-size:16px;color:var(--ink-3);font-weight:700;flex:0 0 auto}
+.more-fields[open] > summary::after{content:"−"}
+.more-fields > summary .opt{margin-left:auto;white-space:nowrap}
+.more-fields-body{padding:4px 14px 14px;border-top:1px solid var(--line-2)}
+.more-fields-body > .hint:first-child{margin:10px 0 12px}
+.more-fields-body .field{margin-top:12px}
+.more-fields-body .field:last-child{margin-bottom:0}
+.more-fields-body .check{margin-top:12px;margin-bottom:0}
+.more-fields-body .form-sub{margin-top:12px}
+.result-links{margin-top:18px}
 
 /* segmented */
 .seg{display:grid;gap:7px}
@@ -323,6 +342,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
   .faq-body{padding:0 15px 15px;font-size:13.5px}
   .tabbar{top:64px}
   .ad-slot-box.tall{min-height:130px}
+  .ad-wrap.ad-top{min-height:250px}
   .rate-table{min-width:0;font-size:12.5px}
   .rate-table thead th,.rate-table tbody th,.rate-table tbody td{padding:8px 6px}
   .rate-table caption{padding:10px 4px 6px}
